@@ -1,0 +1,363 @@
+@import "tailwindcss";
+@import "@fontsource-variable/readex-pro";
+
+/* Short screens (laptops at 125–150 % scaling): tighter vertical rhythm */
+@custom-variant short (@media (max-height: 820px));
+
+/* Dark mode follows the app's own setting (Settings → Dates and language),
+   which puts .dark on <html>; it does not follow Windows. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Riyal Ink — design tokens
+   Shell in intaglio blue, work on security-paper tints, money in the
+   ink of its payment method. Colour carries meaning, never decoration.
+   Light values live here; dark values re-ink the same names below
+   (:root.dark), so screens only ever use these names. Palette from the
+   Lovable redesign (2026-11-13): flat pages, no cards, light + dark.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Readex Pro Variable", "Segoe UI", Tahoma, sans-serif;
+
+  /* shell: the side bar */
+  --color-shell: #17324d;
+  --color-shell-2: #1f405f;
+  --color-shell-3: #2a5072;
+  --color-rail-fg: #e8eff3;
+  --color-rail-muted: #9fb3c4;
+  --color-rail-link: #e8eff3;
+  --color-rail-active: #fbfcfa;
+  --color-rail-active-fg: #13202c;
+
+  /* brand blue: primary buttons and selected choices, with on-rail text */
+  --color-rail: #17324d;
+  --color-rail-2: #1f405f;
+  --color-rail-3: #2a5072;
+  --color-on-rail: #ffffff;
+  /* brand blue as text or icon on the page */
+  --color-rail-ink: #17324d;
+
+  /* paper & ink */
+  --color-paper: #eef2ec;
+  --color-paper-2: #e3e9e2;
+  --color-sheet: #fbfcfa;
+  --color-field: #fbfcfa;
+  --color-ink: #13202c;
+  --color-ink-2: #44535e;
+  --color-ink-3: #5f6e78;
+  --color-rule: #c9d3cc;
+  --color-rule-soft: #dde4de;
+  --color-rule-strong: #b5c1b9;
+  --color-select: #e2ece5;
+  --color-switch: #c3ccc6;
+  --color-switch-hover: #b2bcb5;
+  --color-overlay: rgb(10 20 30 / 0.45);
+
+  /* charts */
+  --color-chart-bar: #17324d;
+  --color-chart-bar-hover: #1f405f;
+  --color-chart-now: #8fa6bb;
+  --color-chart-grid: #d9e0da;
+  --color-chart-base: #c9d3cc;
+
+  /* money inks: one per payment method / balance meaning */
+  --color-cash: #0f7d52;
+  --color-cash-2: #0b6644;
+  --color-cash-fill: #0f7d52;
+  --color-cash-soft: #e2f1e9;
+  --color-cash-line: #a6d2bc;
+  --color-mada: #1e56a0;
+  --color-mada-soft: #e3ebf6;
+  --color-mada-line: #b7c8e2;
+  --color-transfer: #8e3b84;
+  --color-transfer-soft: #f6e9f3;
+  --color-transfer-line: #ddb7d4;
+  --color-credit: #a85d1b;
+  --color-credit-soft: #f8ece0;
+  --color-credit-line: #e2c3a3;
+  --color-owe: #b0263f;
+  --color-owe-fill: #b0263f;
+  --color-owe-soft: #f8e6e9;
+  --color-owe-line: #e6b3bd;
+  --color-warn: #8a5800;
+  --color-warn-soft: #fbf1dc;
+  --color-warn-line: #e8c98a;
+
+  /* the money plates keep a deep field in both modes */
+  --color-plate-fg: #ffffff;
+  --color-plate-muted: #d5e2ea;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-pop: 0 24px 48px -16px rgb(16 32 48 / 0.28), 0 2px 6px rgb(16 32 48 / 0.08);
+  --shadow-lift: 0 1px 2px rgb(19 32 44 / 0.06);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --animate-pop-in: pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fade-in 140ms ease-out;
+  --animate-slide-up: slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Used only through var() (from code or from this file), so always emitted */
+@theme static {
+  --color-plate-cash: #0f7d52;
+  --color-plate-mada: #1e56a0;
+  --color-plate-transfer: #8e3b84;
+  --color-plate-credit: #a85d1b;
+  --color-plate-owe: #b0263f;
+  --color-plate-rail: #17324d;
+
+  --color-caret: #17324d;
+  --color-selection: #cfe0f3;
+  --color-scroll: #bfcac2;
+  --color-scroll-hover: #9fada3;
+}
+
+/* ------------------------------------------------------------------
+   Dark mode: the same names, re-inked for a dim shop at night.
+   Meaning colours stay recognisable and readable on the dark page;
+   solid fills that carry white text (cash-fill, owe-fill, plates)
+   stay deep, and the brand blue turns light with dark text on it.
+------------------------------------------------------------------- */
+:root.dark {
+  --color-shell: #0d1a27;
+  --color-shell-2: #16283a;
+  --color-shell-3: #213a52;
+  --color-rail-fg: #e3eaf0;
+  --color-rail-muted: #8ea3b5;
+  --color-rail-link: #e3eaf0;
+  --color-rail-active: #1a252e;
+  --color-rail-active-fg: #e7ede9;
+
+  --color-rail: #7fa8d0;
+  --color-rail-2: #95b8db;
+  --color-rail-3: #a9c6e4;
+  --color-on-rail: #0d1a27;
+  --color-rail-ink: #7fa8d0;
+
+  --color-paper: #111920;
+  --color-paper-2: #18222b;
+  --color-sheet: #1a252e;
+  --color-field: #16212a;
+  --color-ink: #e7ede9;
+  --color-ink-2: #b9c5cb;
+  --color-ink-3: #93a2aa;
+  --color-rule: #34434d;
+  --color-rule-soft: #24313a;
+  --color-rule-strong: #465661;
+  --color-select: #1f3129;
+  --color-switch: #3a4855;
+  --color-switch-hover: #475766;
+  --color-overlay: rgb(0 0 0 / 0.6);
+
+  --color-chart-bar: #7fa8d0;
+  --color-chart-bar-hover: #9cc0e6;
+  --color-chart-now: #3e5871;
+  --color-chart-grid: #26333c;
+  --color-chart-base: #34434d;
+
+  --color-cash: #4fca95;
+  --color-cash-2: #1a7a53;
+  --color-cash-fill: #136a47;
+  --color-cash-soft: #14301f;
+  --color-cash-line: #275a40;
+  --color-mada: #82aef0;
+  --color-mada-soft: #15263f;
+  --color-mada-line: #2c4d7c;
+  --color-transfer: #d991cf;
+  --color-transfer-soft: #321a30;
+  --color-transfer-line: #5e3558;
+  --color-credit: #e4a46a;
+  --color-credit-soft: #33230f;
+  --color-credit-line: #654522;
+  --color-owe: #f3808f;
+  --color-owe-fill: #b8344b;
+  --color-owe-soft: #3a1820;
+  --color-owe-line: #6e2d3a;
+  --color-warn: #e9bc5f;
+  --color-warn-soft: #2f2410;
+  --color-warn-line: #5f4920;
+
+  --color-plate-fg: #ffffff;
+  --color-plate-muted: #c9d8e2;
+  --color-plate-cash: #136a47;
+  --color-plate-mada: #1b4c8e;
+  --color-plate-transfer: #7a3472;
+  --color-plate-credit: #8c4e18;
+  --color-plate-owe: #962036;
+  --color-plate-rail: #1b3a59;
+
+  --color-caret: #e7ede9;
+  --color-selection: #27496c;
+  --color-scroll: #34434d;
+  --color-scroll-hover: #465661;
+}
+
+/* floating layers need a deeper shadow and a hairline edge on a dark page */
+:root.dark .shadow-pop {
+  --tw-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6), 0 0 0 1px #2c3a44;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--color-caret);
+    overflow: hidden;
+    /* an app, not a document: no accidental text selection on touch screens */
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable],
+  .select-text {
+    user-select: text;
+  }
+  ::selection {
+    background: var(--color-selection);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mada);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-3);
+    opacity: 1;
+  }
+
+  /* Scrollbars belong to the palette too */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-scroll);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scroll-hover);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
+  .rail-scroll::-webkit-scrollbar-thumb {
+    background: rgb(232 239 243 / 0.22);
+    background-clip: content-box;
+  }
+}
+
+/* Hero figures use proportional digits; columns use tabular ones */
+.num-hero {
+  font-variant-numeric: proportional-nums lining-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Digits that must line up (amounts, quantities, codes) */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Printing: only the receipt (or a report) marked .print-area prints.
+------------------------------------------------------------------- */
+/* rendered only for printing (reprints, labels) */
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    box-shadow: none !important;
+  }
+}
