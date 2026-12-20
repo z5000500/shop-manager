@@ -1,0 +1,35 @@
+# Windows installer for Shop Manager (مدير المحل). Build with: npm run dist
+# Output: dist/Shop Manager Setup <version>.exe (installs, adds a desktop icon)
+#         dist/win-unpacked/Shop Manager.exe     (runs without installing)
+appId: sa.shopmanager.app
+productName: Shop Manager
+copyright: Shop Manager
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+# the encrypted SQLite driver ships a ready-made Windows binary that works with Electron as it is:
+# keep it outside the app archive so Windows can load it, and never rebuild it
+asarUnpack:
+  - '**/*.node'
+npmRebuild: false
+# use the Electron already in node_modules instead of downloading it again
+electronDist: node_modules/electron/dist
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  shortcutName: مدير المحل
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  # the shop's data (database, key, backups) is never removed by uninstalling
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName} Setup ${version}.${ext}

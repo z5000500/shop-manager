@@ -1,0 +1,49 @@
+{
+  "name": "shop-manager",
+  "productName": "Shop Manager",
+  "version": "1.5.1",
+  "description": "Shop Manager (مدير المحل): offline point of sale, inventory and debt ledger for small shops on Windows.",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:web": "vite --config vite.web.config.ts",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "dist": "electron-vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "better-sqlite3": "npm:better-sqlite3-multiple-ciphers@13.0.3",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/readex-pro": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.4",
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "clsx": "^2.1.1",
+    "drizzle-kit": "^0.31.11",
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.67.0",
+    "qrcode": "^1.5.4",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.5",
+    "tailwindcss": "^4.3.4",
+    "typescript": "~5.9",
+    "vite": "^8.3.5",
+    "vitest": "^4.1.12",
+    "zustand": "^5.0.16"
+  }
+}

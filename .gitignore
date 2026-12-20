@@ -1,0 +1,21 @@
+node_modules/
+out/
+dist/
+*.log
+.impeccable/questions/
+.impeccable/config.local.json
+
+# Local tools and generated files
+.claude/
+.impeccable/mocks/
+*.tsbuildinfo
+ui-export/*.zip
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.pfx
+*.pem
