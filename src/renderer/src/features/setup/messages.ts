@@ -1,0 +1,47 @@
+import { defineMessages } from '@/lib/i18n/messages'
+
+export const STM = defineMessages({
+  title: ['إعداد المحل', 'Set up the shop'],
+  sub: ['ثلاث خطوات قصيرة قبل أول استعمال', 'Three short steps before first use'],
+  'step.shop': ['بيانات المحل', 'Shop details'],
+  'step.tax': ['الضريبة ويوم العمل', 'VAT and business day'],
+  'step.owner': ['حساب المالك', 'Owner account'],
+  later: ['كل ما تكتبه هنا يمكن تغييره لاحقًا من الإعدادات.', 'Everything here can be changed later in Settings.'],
+  haveBackup: ['لديّ نسخة احتياطية من محلي: استعادتها بدل الإعداد', 'I have a backup of my shop: restore it instead'],
+  next: ['التالي', 'Next'],
+  back: ['السابق', 'Back'],
+  finish: ['بدء العمل', 'Start working'],
+
+  nameAr: ['اسم المحل بالعربية', 'Shop name in Arabic'],
+  nameEn: ['اسم المحل بالإنجليزية (اختياري)', 'Shop name in English (optional)'],
+  needName: ['اكتب اسم المحل', 'Write the shop’s name'],
+  vat: ['الرقم الضريبي', 'VAT number'],
+  vatHint: ['15 رقمًا. اتركه فارغًا إن لم يكن المحل مسجلًا في الضريبة.', '15 digits. Leave it empty if the shop is not VAT-registered.'],
+  vatBad: ['الرقم الضريبي 15 رقمًا', 'A VAT number has 15 digits'],
+  cr: ['السجل التجاري (اختياري)', 'Commercial registration (optional)'],
+  phone: ['رقم الهاتف (اختياري)', 'Phone (optional)'],
+  address: ['العنوان (اختياري)', 'Address (optional)'],
+  logo: ['شعار المحل (اختياري)', 'Shop logo (optional)'],
+  logoPick: ['اختيار صورة', 'Choose an image'],
+  logoRemove: ['إزالة', 'Remove'],
+  logoHint: ['يظهر على الفواتير وفي الشريط الجانبي', 'Shown on invoices and in the side bar'],
+  logoBad: ['تعذّرت قراءة الصورة. اختر صورة PNG أو JPG.', 'The image could not be read. Choose a PNG or JPG.'],
+
+  rate: ['نسبة ضريبة القيمة المضافة', 'VAT rate'],
+  rateHint: ['15% في السعودية. اكتب 0 إن كان المحل غير مسجل في الضريبة.', '15% in Saudi Arabia. Type 0 if the shop is not VAT-registered.'],
+  rateBad: ['النسبة بين 0 و100', 'The rate is between 0 and 100'],
+  closing: ['نهاية يوم العمل', 'End of the business day'],
+  closingHint: ['إن كان المحل يبيع بعد منتصف الليل، فاكتب الوقت الذي ينتهي فيه يومه (مثل 02:00) ليُحسب بيع ما بعد منتصف الليل لليوم نفسه.', 'If the shop sells after midnight, type when its day ends (say 02:00) so those sales count for the same day.'],
+
+  owner: ['اسم المالك', 'Owner’s name'],
+  needOwner: ['اكتب اسم المالك', 'Write the owner’s name'],
+  signIn: ['الدخول إلى البرنامج', 'Signing in'],
+  withPassword: ['بكلمة مرور', 'With a password'],
+  noPassword: ['بدون كلمة مرور', 'No password'],
+  withPasswordHint: ['يطلب البرنامج كلمة المرور عند كل فتح. مطلوبة قبل إضافة كاشير أو أمين مخزن.', 'The app asks for the password each time it opens. Needed before adding a cashier or a stock keeper.'],
+  noPasswordHint: ['يفتح البرنامج مباشرة لأي شخص على هذا الجهاز. يمكنك وضع كلمة مرور لاحقًا من الإعدادات.', 'The app opens straight away for anyone at this computer. You can set a password later in Settings.'],
+  password: ['كلمة المرور', 'Password'],
+  again: ['أعد كتابتها', 'Type it again'],
+  passwordShort: ['4 أحرف على الأقل', 'At least 4 characters'],
+  passwordDiffers: ['الكلمتان غير متطابقتين', 'The two do not match']
+})
