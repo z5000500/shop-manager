@@ -1,0 +1,83 @@
+import { defineMessages } from '@/lib/i18n/messages'
+
+export const NM = defineMessages({
+  title: ['الإشعارات', 'Notifications'],
+  markAll: ['تحديد الكل كمقروء', 'Mark all as read'],
+  markRead: ['تحديد كمقروء', 'Mark as read'],
+  all: ['عرض كل الإشعارات', 'All notifications'],
+  empty: ['لا توجد إشعارات جديدة', 'No new notifications'],
+  emptyHint: ['ستظهر هنا التذكيرات وتنبيهات الديون والمخزون.', 'Reminders, debt and stock alerts will show up here.'],
+  details: ['التفاصيل', 'Details'],
+  go: ['الانتقال', 'Go to'],
+  unread: ['غير مقروءة', 'Unread'],
+  allTab: ['الكل', 'All'],
+  upcoming: ['تذكيرات قادمة', 'Upcoming reminders'],
+  noUpcoming: ['لا توجد تذكيرات قادمة.', 'No upcoming reminders.'],
+  later: ['لاحقًا', 'Later'],
+  open: ['فتح', 'Open'],
+  dueNow: ['تذكير الآن', 'Reminder due'],
+  snooze: ['تأجيل ساعة', 'Snooze 1 hour'],
+  done: ['تم', 'Done'],
+  doneToast: ['تم إنهاء التذكير', 'Reminder marked done'],
+  snoozedToast: ['أُجّل التذكير ساعة', 'Reminder snoozed for an hour'],
+  privacy: ['يظهر في إشعار النظام اسم الحساب والملاحظة فقط، بدون أي مبالغ.', 'System notifications show only the account name and the note, never amounts.'],
+
+  'kind.reminder': ['تذكير', 'Reminder'],
+  'kind.limit': ['حد الائتمان', 'Credit limit'],
+  'kind.stock': ['المخزون', 'Stock'],
+  'kind.expiry': ['الصلاحية', 'Expiry'],
+  'expiry.soonTitle': ['صلاحية قريبة الانتهاء: {count}', 'Expiring soon: {count}'],
+  'expiry.expiredTitle': ['انتهت الصلاحية: {count}', 'Past the expiry date: {count}'],
+  'expiry.go': ['عرضها في المخزون', 'View in Inventory'],
+  'expiry.col.date': ['تاريخ الانتهاء', 'Expires on'],
+  'expiry.col.left': ['المتبقي', 'Left'],
+  'kind.unclosed': ['الإقفال', 'Closing'],
+  'kind.idle': ['حسابات راكدة', 'Idle accounts'],
+  'kind.backup': ['النسخ الاحتياطي', 'Backup'],
+  'kind.zatca': ['منصة فاتورة', 'Fatoora'],
+  'zatca.go': ['الذهاب إلى الربط مع زاتكا', 'Go to the ZATCA link'],
+  'zatca.keyTitle': ['الفواتير تصدر بدون ختم زاتكا', 'Invoices are issued without the ZATCA stamp'],
+  'zatca.keyBody': ['مفتاح الختم ليس على هذا الجهاز. افتح «الربط مع زاتكا» واضغط «إعادة الربط» برمز جديد من بوابة فاتورة.', 'The stamping key is not on this computer. Open “ZATCA link” and press “Link again” with a new code from the Fatoora portal.'],
+  'zatca.endingTitle': ['شهادة الربط مع زاتكا تنتهي قريبًا', 'The ZATCA certificate ends soon'],
+  'zatca.endedTitle': ['انتهت شهادة الربط مع زاتكا', 'The ZATCA certificate has ended'],
+  'zatca.endingBody': ['تاريخ انتهائها {date}. افتح «الربط مع زاتكا» واضغط «إعادة الربط» برمز جديد من بوابة فاتورة.', 'It ends on {date}. Open “ZATCA link” and press “Link again” with a new code from the Fatoora portal.'],
+  'zatca.rejectedTitle': ['رفضت منصة فاتورة {n} من الفواتير', 'The Fatoora platform rejected {n} documents'],
+  'zatca.rejectedBody': ['الفاتورة المرفوضة لم تُسجَّل لدى الهيئة. افتح «الربط مع زاتكا» لقراءة السبب، أصلحه، ثم اضغط «إعادة الإرسال».', 'A rejected invoice was not recorded at ZATCA. Open “ZATCA link” to read the reason, fix it, then press “Send again”.'],
+  'zatca.lateTitle': ['{n} من الفواتير لم تُرسل إلى منصة فاتورة', '{n} documents have not been sent to Fatoora'],
+  'zatca.lateBody': ['أقدمها صدرت قبل {hours} ساعة، والمهلة {limit} ساعة. تأكد من الإنترنت، ثم افتح «الربط مع زاتكا» واضغط «أرسل الآن».', 'The oldest was issued {hours} hours ago; the limit is {limit} hours. Check the internet, then open “ZATCA link” and press “Send now”.'],
+  'zatca.authTitle': ['منصة فاتورة لم تقبل شهادة هذا الجهاز', 'Fatoora did not accept this device’s certificate'],
+  'zatca.authBody': ['الفواتير تنتظر ولا تُرسل. افتح «الربط مع زاتكا» واضغط «إعادة الربط» برمز جديد من بوابة فاتورة.', 'Invoices are waiting and not being sent. Open “ZATCA link” and press “Link again” with a new code from the Fatoora portal.'],
+
+  'reminder.title': ['تذكير: {name}', 'Reminder: {name}'],
+  'reminder.go': ['فتح الحساب', 'Open account'],
+  'reminder.due': ['موعده', 'Due'],
+  'limit.overTitle': ['تجاوز حد الائتمان: {name}', 'Over credit limit: {name}'],
+  'limit.nearTitle': ['اقترب من حد الائتمان: {name}', 'Near credit limit: {name}'],
+  'limit.body': ['الرصيد {balance} من حد {limit}', 'Balance {balance} of a {limit} limit'],
+  'limit.go': ['فتح الحساب', 'Open account'],
+  'stock.title': ['{count} قاربت على النفاد', '{count} running low'],
+  'stock.go': ['عرض المنتجات', 'View products'],
+  'stock.col.qty': ['المتوفر', 'In stock'],
+  'stock.col.reorder': ['حد الطلب', 'Reorder at'],
+  'backup.failedTitle': ['فشلت النسخة الاحتياطية التلقائية', 'The automatic backup failed'],
+  'backup.lateTitle': ['النسخة الاحتياطية متأخرة', 'The backup is late'],
+  'backup.body': ['آخر نسخة سليمة بتاريخ {date}. افتح «النسخ الاحتياطي» واضغط «انسخ الآن».', 'The last sound copy is from {date}. Open “Backup” and press “Copy now”.'],
+  'backup.none': ['لا توجد نسخة سليمة بعد. افتح «النسخ الاحتياطي» واضغط «انسخ الآن».', 'There is no sound copy yet. Open “Backup” and press “Copy now”.'],
+  'backup.go': ['الذهاب إلى النسخ الاحتياطي', 'Go to backup'],
+  'unclosed.title': ['يوم عمل لم يُقفل', 'A business day is still open'],
+  'unclosed.body': ['وردية {date} ما زالت مفتوحة. أقفلها قبل بداية يوم جديد.', 'The {date} shift is still open. Close it before a new day starts.'],
+  'unclosed.go': ['الذهاب إلى الإقفال', 'Go to closing'],
+  'idle.title': ['{count} بلا حركة منذ 30 يومًا', '{count} idle for 30+ days'],
+  'idle.go': ['عرض الحسابات', 'View accounts'],
+  'idle.days': ['منذ {days}', '{days} ago']
+})
+
+export const PRODUCT_FORMS = {
+  ar: ['لا منتجات', 'منتج واحد', 'منتجان', '{n} منتجات', '{n} منتجًا', '{n} منتج'],
+  en: ['{n} product', '{n} products']
+} as const
+
+export const ACCOUNT_FORMS = {
+  ar: ['لا حسابات', 'حساب واحد', 'حسابان', '{n} حسابات', '{n} حسابًا', '{n} حساب'],
+  en: ['{n} account', '{n} accounts']
+} as const
